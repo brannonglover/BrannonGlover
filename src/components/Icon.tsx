@@ -1,6 +1,6 @@
 import type { Link } from "../data/profile";
 
-type IconName = Link["icon"] | "download" | "arrow";
+type IconName = Link["icon"] | "download" | "arrow" | "sun" | "moon";
 
 // Brand paths from simple-icons (CC0). LinkedIn's mark isn't in simple-icons,
 // so it's drawn here as the "in" glyph cut out of a rounded square.
@@ -14,9 +14,11 @@ const paths: Record<IconName, string> = {
     "M4 0h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM6.5 4.75a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5zM5 9.5V19h3V9.5zm5.5 0V19h3v-4.9c0-1.3.5-2.3 1.9-2.3 1.4 0 1.6 1.1 1.6 2.3V19h3v-5.5c0-2.5-.7-4.3-3.5-4.3-1.5 0-2.6.7-3.1 1.6V9.5z",
   download: "M12 3v12m0 0-5-5m5 5 5-5M4 19h16",
   arrow: "M7 17 17 7M9 7h8v8",
+  sun: "M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z",
+  moon: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
 };
 
-const stroked = new Set<IconName>(["download", "arrow"]);
+const stroked = new Set<IconName>(["download", "arrow", "sun", "moon"]);
 
 export default function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const isStroked = stroked.has(name);

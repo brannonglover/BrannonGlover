@@ -15,7 +15,7 @@ Or with Docker: `docker compose up`.
 
 All the copy lives in [`src/data/profile.ts`](src/data/profile.ts): intro, links, skills, work history and education. The newest job goes first in `experience`, and the first entry is marked **Current**.
 
-The downloadable résumé is [`public/Brannon-Resume.docx`](public/Brannon-Resume.docx).
+The downloadable résumé is [`public/Brannon-Glover-Resume.pdf`](public/Brannon-Glover-Resume.pdf).
 
 ## Scripts
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 import { experience, links } from "./data/profile";
 
@@ -37,7 +37,18 @@ describe("App", () => {
     render(<App />);
     expect(screen.getByRole("link", { name: /download résumé/i })).toHaveAttribute(
       "href",
-      "/Brannon-Resume.docx",
+      "/Brannon-Glover-Resume.pdf",
     );
+  });
+
+  it("switches between light and dark from the footer and remembers it", () => {
+    localStorage.clear();
+    render(<App />);
+    const toggle = screen.getByRole("button", { name: /switch to dark mode/i });
+    fireEvent.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("theme")).toBe("dark");
+    fireEvent.click(screen.getByRole("button", { name: /switch to light mode/i }));
+    expect(document.documentElement.dataset.theme).toBe("light");
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Icon from "./components/Icon";
+import ThemeToggle from "./components/ThemeToggle";
 import me from "./assets/me.png";
 import {
   education,
@@ -220,13 +221,16 @@ export default function App() {
             <p>
               © {year} {profile.name}. Built with React and Vite.
             </p>
-            <a
-              href="https://github.com/brannonglover/BrannonGlover"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View source <Icon name="arrow" size={14} />
-            </a>
+            <div className="footer__actions">
+              <ThemeToggle />
+              <a
+                href="https://github.com/brannonglover/BrannonGlover"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View source <Icon name="arrow" size={14} />
+              </a>
+            </div>
           </footer>
         </main>
       </div>

@@ -16,8 +16,9 @@
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Dark theme: follows the device unless the visitor picked one with the footer toggle. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141312;
     --surface: #1c1b19;
     --surface-2: #262421;
@@ -29,6 +30,27 @@
     --accent-text: #1a0f0a;
     --shadow: none;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141312;
+  --surface: #1c1b19;
+  --surface-2: #262421;
+  --text: #f1ede8;
+  --text-muted: #a8a29a;
+  --border: #2f2c29;
+  --accent: #f08a5d;
+  --accent-soft: #3a241b;
+  --accent-text: #1a0f0a;
+  --shadow: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -510,4 +532,29 @@ a {
 
 .footer a:hover {
   color: var(--text);
+}
+
+.footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
 }

@@ -36,7 +36,7 @@ export const profile = {
     "I've loved every minute of it, the good times and the bad, since that's what made me who I am today. Feel free to look around, and reach out if you need a developer.",
   ],
   resume: {
-    href: "/Brannon-Resume.docx",
+    href: "/Brannon-Glover-Resume.pdf",
     label: "Download résumé",
   },
 };
