@@ -9,3 +9,4 @@
 *.local
 .env*
 npm-debug.log*
+*.tsbuildinfo
